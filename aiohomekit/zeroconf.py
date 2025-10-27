@@ -307,11 +307,6 @@ class ZeroconfController(AbstractController):
 
     def _async_handle_loaded_service_info(self, info: AsyncServiceInfo) -> None:
         """Handle a service info that was discovered via zeroconf."""
-        try:
-            description = HomeKitService.from_service_info(info)
-        except ValueError as e:
-            logger.debug("%s: Not a valid homekit device: %s", info.name, e)
-            return
 
         if discovery := self.discoveries.get(description.id):
             discovery._update_from_discovery(description)
